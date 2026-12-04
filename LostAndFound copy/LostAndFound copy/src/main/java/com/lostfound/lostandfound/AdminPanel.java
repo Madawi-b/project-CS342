@@ -1,7 +1,8 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  */
-package com.mycompany.adminpanel;
+package com.lostfound.lostandfound;
+
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
