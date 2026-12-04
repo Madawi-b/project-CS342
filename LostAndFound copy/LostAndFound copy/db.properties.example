@@ -1,0 +1,5 @@
+# Copy this file, rename the copy to db.properties, and put your own MySQL settings in it.
+# Keep db.properties in the main project folder, next to pom.xml. Do not share it.
+db.url=jdbc:mysql://localhost:3306/campus_lost_found
+db.user=root
+db.password=YOUR_PASSWORD
