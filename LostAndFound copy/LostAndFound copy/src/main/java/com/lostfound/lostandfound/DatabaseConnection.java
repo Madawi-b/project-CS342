@@ -19,11 +19,9 @@ import java.util.Properties;
 
 public class DatabaseConnection {
 
+    private static final String CONFIG_FILE = "db.properties";
 
-
-    private static final String CONFIG_FILE = "C:/Users/shaden/Downloads/Telegram Desktop/LostAndFound/LostAndFound copy/db.properties";
-
-// private constructor: nobody needs to create an object of this class
+    // private constructor: nobody needs to create an object of this class
     private DatabaseConnection() { }
 
     public static Connection getConnection() throws SQLException {
