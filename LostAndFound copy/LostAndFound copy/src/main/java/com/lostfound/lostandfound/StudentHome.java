@@ -27,6 +27,7 @@ public class StudentHome extends JFrame implements ActionListener {
     private JButton claimButton;
     private JButton myClaimsButton;
     private JButton logoutButton;
+    private JButton searchButton;
 
     // (2) building the window
     public StudentHome(User user) {
@@ -42,20 +43,23 @@ public class StudentHome extends JFrame implements ActionListener {
         add(welcome, BorderLayout.NORTH);
 
         // CENTER: one button per screen (4 rows, 1 column)
-        JPanel buttons = new JPanel(new GridLayout(4, 1, 10, 10));
+        JPanel buttons = new JPanel(new GridLayout(5, 1, 10, 10));
         buttons.setBorder(BorderFactory.createEmptyBorder(10, 40, 20, 40));
 
         reportsButton = new JButton("My Reports (report lost / found items)");
+        searchButton = new JButton("Search Items"); 
         claimButton = new JButton("Claim an Item");
         myClaimsButton = new JButton("My Claims");
         logoutButton = new JButton("Logout");
 
         reportsButton.addActionListener(this);
+        searchButton.addActionListener(this);  
         claimButton.addActionListener(this);
         myClaimsButton.addActionListener(this);
         logoutButton.addActionListener(this);
 
         buttons.add(reportsButton);
+        buttons.add(searchButton);  
         buttons.add(claimButton);
         buttons.add(myClaimsButton);
         buttons.add(logoutButton);
@@ -72,7 +76,9 @@ public class StudentHome extends JFrame implements ActionListener {
 
         if (e.getSource() == reportsButton) {
             new ItemsFrame(id).setVisible(true);          // Student 1
-        } else if (e.getSource() == claimButton) {
+        } else if (e.getSource() == searchButton) {
+            new SearchFrame().setVisible(true);           // Student 2
+        }  else if (e.getSource() == claimButton) {
             new ClaimFrame(id).setVisible(true);          // Student 3
         } else if (e.getSource() == myClaimsButton) {
             new MyClaimsFrame(id).setVisible(true);       // Student 3
