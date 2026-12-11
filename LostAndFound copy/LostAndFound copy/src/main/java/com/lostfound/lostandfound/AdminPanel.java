@@ -63,10 +63,38 @@ public class AdminPanel extends JFrame {
 
         tabs.addChangeListener(e -> refreshAll());
 
-        add(welcome, BorderLayout.NORTH);
+        // ===== Header: welcome + logout button =====
+        JButton logout = new JButton("Logout");
+        logout.addActionListener(e -> logout());
+
+        JPanel logoutPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 6));
+        logoutPanel.add(logout);
+
+        JPanel header = new JPanel(new BorderLayout());
+        header.add(welcome, BorderLayout.WEST);
+        header.add(logoutPanel, BorderLayout.EAST);
+
+        add(header, BorderLayout.NORTH);
         add(tabs, BorderLayout.CENTER);
 
         refreshAll();
+    }
+
+    // ================= Logout =================
+
+    private void logout() {
+
+        if (JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to logout?",
+                "Logout",
+                JOptionPane.YES_NO_OPTION
+        ) != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        dispose();
+        new LoginFrame().setVisible(true);
     }
 
     // ================= Tabs =================
