@@ -77,7 +77,7 @@ public class StudentHome extends JFrame implements ActionListener {
         if (e.getSource() == reportsButton) {
             new ItemsFrame(id).setVisible(true);          // Student 1
         } else if (e.getSource() == searchButton) {
-            new SearchFrame().setVisible(true);           // Student 2
+            new SearchFrame(id).setVisible(true);           // Student 2
         }  else if (e.getSource() == claimButton) {
             new ClaimFrame(id).setVisible(true);          // Student 3
         } else if (e.getSource() == myClaimsButton) {

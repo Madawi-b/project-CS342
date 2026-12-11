@@ -32,6 +32,9 @@ public class SearchFrame extends JFrame {
     private final SearchDAO searchDAO = new SearchDAO();
     private final ItemDAO itemDAO = new ItemDAO();
 
+    // The logged-in student, used to decide who may see a found item's description.
+    private final long studentId;
+
     private List<Item> currentResults;
 
     private final JTextField searchField = new JTextField(18);
@@ -50,7 +53,9 @@ public class SearchFrame extends JFrame {
     };
     private final JTable resultsTable = new JTable(tableModel);
 
-    public SearchFrame() {
+    public SearchFrame(long studentId) {
+        this.studentId = studentId;
+
         setTitle("Search Lost & Found Items");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
@@ -114,12 +119,16 @@ public class SearchFrame extends JFrame {
 
         JButton detailsBtn = new JButton("View Details");
         JButton resetBtn = new JButton("Reset");
+        JButton closeBtn = new JButton("Close");
         detailsBtn.addActionListener(e -> showDetails());
         resetBtn.addActionListener(e -> resetFilters());
+        // Closes only this window; the Student Home menu stays open behind it.
+        closeBtn.addActionListener(e -> dispose());
 
         JPanel buttons = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
         buttons.add(resetBtn);
         buttons.add(detailsBtn);
+        buttons.add(closeBtn);
 
         panel.add(countLabel, BorderLayout.WEST);
         panel.add(buttons, BorderLayout.EAST);
@@ -207,7 +216,7 @@ public class SearchFrame extends JFrame {
                 + "\nLocation: " + it.getLocation()
                 + "\nDate: " + it.getItemDate()
                 + "\nStatus: " + it.getStatus()
-                + "\n\nDescription:\n" + it.getDescription(), 12, 36);
+                + "\n\nDescription:\n" + descriptionFor(it), 12, 36);
         area.setEditable(false);
         area.setLineWrap(true);
         area.setWrapStyleWord(true);
@@ -217,11 +226,22 @@ public class SearchFrame extends JFrame {
                 "Item Details", JOptionPane.PLAIN_MESSAGE);
     }
 
+
+    private String descriptionFor(Item it) {
+        boolean isLost = "Lost".equals(it.getReportType());
+        boolean isReporter = it.getReportedBy() == studentId;
+        if (isLost || isReporter) {
+            return it.getDescription();
+        }
+        return "Hidden to prevent false claims. If this item is yours, submit a claim "
+                + "and describe it as proof of ownership.";
+    }
+
     private void showError(String message) {
         JOptionPane.showMessageDialog(this, message, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
-    public static void open() {
-        SwingUtilities.invokeLater(() -> new SearchFrame().setVisible(true));
+    public static void open(long studentId) {
+        SwingUtilities.invokeLater(() -> new SearchFrame(studentId).setVisible(true));
     }
 }

@@ -20,7 +20,9 @@ public class SearchDAO {
         List<Object> params = new ArrayList<>();
 
         if (keyword != null && !keyword.isBlank()) {
-            sql.append(" AND (i.title LIKE ? OR i.description LIKE ?)");
+            // The keyword matches every title, but only the descriptions of Lost items.
+            // Descriptions of Found items are hidden, so they must not be searchable either.
+            sql.append(" AND (i.title LIKE ? OR (i.report_type = 'Lost' AND i.description LIKE ?))");
             String pattern = "%" + escapeLike(keyword.trim()) + "%";
             params.add(pattern);
             params.add(pattern);
